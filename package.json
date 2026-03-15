@@ -1,0 +1,179 @@
+{
+  "name": "skills-monitor",
+  "displayName": "Skills Monitor",
+  "description": "Browse, search, analyze and manage AI Skills directly in VS Code",
+  "version": "2.0.0",
+  "publisher": "fatih",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fatih/skills-monitor"
+  },
+  "bugs": {
+    "url": "https://github.com/fatih/skills-monitor/issues"
+  },
+  "homepage": "https://github.com/fatih/skills-monitor#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "skills",
+    "ai",
+    "monitor",
+    "security"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "skillsMonitorExplorer",
+          "title": "Skills Monitor",
+          "icon": "media/skills-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "skillsMonitorExplorer": [
+        {
+          "id": "skillsMonitorTree",
+          "name": "Skills",
+          "icon": "media/skills-icon.svg"
+        },
+        {
+          "id": "skillsMonitorAnalysis",
+          "name": "Security Analysis",
+          "icon": "media/shield-icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "skillsMonitor.refresh",
+        "title": "Refresh Skills",
+        "icon": "$(refresh)",
+        "category": "Skills Monitor"
+      },
+      {
+        "command": "skillsMonitor.search",
+        "title": "Search Skills...",
+        "icon": "$(search)",
+        "category": "Skills Monitor"
+      },
+      {
+        "command": "skillsMonitor.openSkill",
+        "title": "Open Skill",
+        "icon": "$(go-to-file)",
+        "category": "Skills Monitor"
+      },
+      {
+        "command": "skillsMonitor.analyzeSkill",
+        "title": "Analyze Skill Security",
+        "icon": "$(shield)",
+        "category": "Skills Monitor"
+      },
+      {
+        "command": "skillsMonitor.analyzeAll",
+        "title": "Analyze All Skills",
+        "icon": "$(shield)",
+        "category": "Skills Monitor"
+      },
+      {
+        "command": "skillsMonitor.showDetail",
+        "title": "Show Skill Detail",
+        "icon": "$(info)",
+        "category": "Skills Monitor"
+      },
+      {
+        "command": "skillsMonitor.setSkillsPath",
+        "title": "Set Skills Directory",
+        "icon": "$(folder-opened)",
+        "category": "Skills Monitor"
+      },
+      {
+        "command": "skillsMonitor.copySkillPath",
+        "title": "Copy Skill Path",
+        "icon": "$(copy)",
+        "category": "Skills Monitor"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "skillsMonitor.refresh",
+          "when": "view == skillsMonitorTree",
+          "group": "navigation"
+        },
+        {
+          "command": "skillsMonitor.search",
+          "when": "view == skillsMonitorTree",
+          "group": "navigation"
+        },
+        {
+          "command": "skillsMonitor.analyzeAll",
+          "when": "view == skillsMonitorAnalysis",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "skillsMonitor.openSkill",
+          "when": "view == skillsMonitorTree && viewItem == skill",
+          "group": "inline"
+        },
+        {
+          "command": "skillsMonitor.analyzeSkill",
+          "when": "view == skillsMonitorTree && viewItem == skill",
+          "group": "inline"
+        },
+        {
+          "command": "skillsMonitor.showDetail",
+          "when": "view == skillsMonitorTree && viewItem == skill",
+          "group": "1_actions"
+        },
+        {
+          "command": "skillsMonitor.copySkillPath",
+          "when": "view == skillsMonitorTree && viewItem == skill",
+          "group": "2_copy"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Skills Monitor",
+      "properties": {
+        "skillsMonitor.skillsPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the skills directory (e.g. /mnt/skills)"
+        },
+        "skillsMonitor.autoAnalyzeOnOpen": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically run security analysis when opening a skill"
+        },
+        "skillsMonitor.showFileSize": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show file size next to skill names"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.37",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.9.3"
+  }
+}
